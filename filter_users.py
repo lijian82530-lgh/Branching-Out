@@ -22,6 +22,15 @@ def filter_users_by_age(age):
         print(user)
     file.close()
 
+def filter_users_by_email(email):
+  with open("users.json", "r") as file:
+      users = json.load(file)
+
+  filtered_users = [user for user in users if user.get("email", "").lower() == email.lower()]
+
+  for user in filtered_users:
+      print(user)
+
 
 if __name__ == "__main__":
     filter_option = input("What would you like to filter by? (Currently, only 'name' is supported): ").strip().lower() #全掉前后空格， 不区分大小写
